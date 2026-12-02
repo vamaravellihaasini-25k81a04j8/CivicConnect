@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivicConnect | Citizen Services</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy:#101d38;
+  --blue:#4263eb;
+  --light:#f4f6fc;
+  --muted:#7c879d;
+  --green:#15966c;
+  --border:#e7eaf2;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Inter,Arial,sans-serif;
+  background:var(--light);
+  color:var(--navy);
+}
+
+header {
+  height:76px;
+  padding:0 7%;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  background:var(--navy);
+  color:white;
+  padding:12px;
+  border-radius:12px;
+  font-weight:800;
+}
+
+.brand h3 { margin:0; font-size:18px; }
+.brand small { color:var(--muted); }
+
+.tag {
+  background:#e8f7f1;
+  color:var(--green);
+  padding:8px 13px;
+  border-radius:30px;
+  font-size:10px;
+  font-weight:800;
+}
+
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:35px 22px;
+}
+
+.hero {
+  background:linear-gradient(120deg,#111f3c,#304f91);
+  color:white;
+  padding:48px;
+  border-radius:22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  box-shadow:0 15px 40px #172b5020;
+}
+
+.hero h1 {
+  font-size:clamp(34px,5vw,52px);
+  line-height:1.1;
+  margin:15px 0;
+}
+
+.hero h1 span { color:#83d8c3; }
+
+.hero p {
+  color:#d3dced;
+  max-width:580px;
+  line-height:1.8;
+}
+
+.hero-icon {
+  font-size:85px;
+  background:#ffffff18;
+  padding:25px;
+  border-radius:25px;
+}
+
+.notice {
+  margin-top:18px;
+  background:#fff5df;
+  color:#805b15;
+  border-radius:10px;
+  padding:13px 16px;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin:25px 0;
+}
+
+.stat,.card {
+  background:white;
+  padding:23px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  box-shadow:0 5px 18px #172b5008;
+}
+
+.stat strong {
+  display:block;
+  font-size:30px;
+  margin-bottom:5px;
+}
+
+.stat span { color:var(--muted); font-size:13px; }
+
+.content {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.card h2 { font-size:21px; margin:5px 0 20px; }
+
+.eyebrow {
+  color:var(--blue);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+label {
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin:15px 0;
+}
+
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  margin-top:7px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#fff;
+  font:inherit;
+  font-size:13px;
+  outline:none;
+}
+
+input:focus,select:focus,textarea:focus {
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #4263eb18;
+}
+
+textarea { resize:vertical; min-height:95px; }
+
+button {
+  border:0;
+  padding:13px 18px;
+  border-radius:9px;
+  background:var(--blue);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+}
+
+.full { width:100%; margin-top:8px; }
+
+.secondary {
+  background:#eaf0ff;
+  color:var(--blue);
+}
+
+.message {
+  font-size:12px;
+  margin-top:12px;
+  color:var(--green);
+}
+
+.result {
+  background:#f5f7fc;
+  padding:16px;
+  border-radius:12px;
+  margin-top:18px;
+  line-height:1.8;
+  font-size:13px;
+  min-height:65px;
+}
+
+.status {
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:700;
+  background:#eaf0ff;
+  color:#3455b5;
+}
+
+.Resolved { background:#e3f7ed; color:#138354; }
+.Submitted { background:#fff3d8; color:#966b15; }
+.Under-Review { background:#eaf0ff; color:#3455b5; }
+.Action-Taken { background:#e9f5ff; color:#1475a8; }
+
+.section { margin-top:22px; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  min-width:650px;
+}
+
+th,td {
+  padding:15px 12px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+
+th { color:var(--muted); font-size:11px; }
+
+.table-wrap { overflow-x:auto; }
+
+.review {
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:10px;
+  align-items:end;
+}
+
+.official {
+  margin-top:20px;
+  padding:17px;
+  background:#edf3ff;
+  border-radius:12px;
+  font-size:13px;
+}
+
+.official a {
+  color:var(--blue);
+  font-weight:700;
+}
+
+footer {
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+}
+
+@media(max-width:750px) {
+  header { padding:0 18px; }
+  .hero { padding:27px; }
+  .hero-icon { display:none; }
+  .content { grid-template-columns:1fr; }
+  .stats { gap:8px; }
+  .stat { padding:15px 10px; }
+  .stat strong { font-size:23px; }
+  .review { grid-template-columns:1fr; }
+  .tag { font-size:8px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">CC</div>
+    <div>
+      <h3>CivicConnect</h3>
+      <small>Citizen Service Portal</small>
+    </div>
+  </div>
+  <div class="tag">ACADEMIC PROTOTYPE</div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow" style="color:#83d8c3">
+      PUBLIC SERVICE • TRANSPARENCY • ACCOUNTABILITY
+    </div>
+    <h1>Every concern<br><span>deserves attention.</span></h1>
+    <p>
+      A digital citizen grievance management demonstrator.
+      Register requests, track progress and explore a transparent
+      grievance workflow through one simple platform.
+    </p>
+  </div>
+  <div class="hero-icon">🏛️</div>
+</section>
+
+<div class="notice">
+  ⚠️ Academic demonstration only. This is not an official government
+  portal and is not connected to government databases. Use fictional
+  information only.
+</div>
+
+<section class="stats">
+  <div class="stat">
+    <strong id="total">3</strong>
+    <span>Total Requests</span>
+  </div>
+  <div class="stat">
+    <strong id="pending">2</strong>
+    <span>Pending Requests</span>
+  </div>
+  <div class="stat">
+    <strong id="resolved">1</strong>
+    <span>Resolved Requests</span>
+  </div>
+</section>
+
+<section class="content">
+
+<div class="card">
+  <div class="eyebrow">CITIZEN SERVICES</div>
+  <h2>Register a Grievance</h2>
+
+  <form id="requestForm">
+
+    <label>Issue Category
+      <select id="category" required>
+        <option value="">Select category</option>
+        <option>Roads & Infrastructure</option>
+        <option>Water Supply</option>
+        <option>Sanitation</option>
+        <option>Electricity</option>
+        <option>Public Services</option>
+        <option>Other</option>
+      </select>
+    </label>
+
+    <label>Subject
+      <input id="subject" maxlength="70"
+      placeholder="Enter issue subject" required>
+    </label>
+
+    <label>Description
+      <textarea id="description" maxlength="350"
+      placeholder="Describe the issue using fictional details"
+      required></textarea>
+    </label>
+
+    <label>Priority
+      <select id="priority">
+        <option>Normal</option>
+        <option>High</option>
+        <option>Low</option>
+      </select>
+    </label>
+
+    <button class="full" type="submit">
+      Submit Grievance →
+    </button>
+
+    <div id="formMsg" class="message"></div>
+  </form>
+</div>
+
+<div class="card">
+  <div class="eyebrow">REQUEST TRACKING</div>
+  <h2>Track Your Grievance</h2>
+
+  <form id="trackForm">
+    <label>Reference Number
+      <input id="refInput"
+      placeholder="CC-2026-1001" required>
+    </label>
+
+    <button class="full secondary" type="submit">
+      Track Request →
+    </button>
+  </form>
+
+  <div id="trackResult" class="result">
+    Enter a reference number to check the request status.
+  </div>
+
+  <div class="official">
+    <b>Need to submit a real grievance?</b>
+    <p>Visit the Government of India's official grievance portal.</p>
+    <a href="https://pgportal.gov.in/" target="_blank">
+      Open CPGRAMS ↗
+    </a>
+  </div>
+</div>
+
+</section>
+
+<section class="card section">
+  <div class="eyebrow">REQUEST MANAGEMENT</div>
+  <h2>Recent Grievances</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Category</th>
+          <th>Subject</th>
+          <th>Priority</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="records"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card section">
+  <div class="eyebrow">ADMINISTRATION</div>
+  <h2>Manage Request Status</h2>
+  <p style="font-size:12px;color:#7c879d">
+    Demonstration control only. Not an authorised government
+    officer interface.
+  </p>
+
+  <div class="review">
+    <select id="reviewRef"></select>
+
+    <select id="newStatus">
+      <option>Submitted</option>
+      <option>Under Review</option>
+      <option>Action Taken</option>
+      <option>Resolved</option>
+    </select>
+
+    <button id="updateBtn" type="button">Update</button>
+  </div>
+
+  <div id="reviewMsg" class="message"></div>
+</section>
+
+</main>
+
+<footer>
+  CivicConnect Academic Prototype © 2026<br>
+  Designed by Vamaravelli Haasini |
+  St. Martin's Engineering College
+</footer>
+
+<script>
+const initial = [
+ {
+  id:"CC-2026-1001",
+  category:"Roads & Infrastructure",
+  subject:"Pothole near community park",
+  priority:"High",
+  status:"Under Review"
+ },
+ {
+  id:"CC-2026-1002",
+  category:"Water Supply",
+  subject:"Irregular water supply",
+  priority:"Normal",
+  status:"Submitted"
+ },
+ {
+  id:"CC-2026-1003",
+  category:"Sanitation",
+  subject:"Missed waste collection",
+  priority:"Low",
+  status:"Resolved"
+ }
+];
+
+// Demo data is kept in browser local storage.
+let requests;
+
+try {
+ requests = JSON.parse(localStorage.getItem("civicDemoRequests"));
+ if (!Array.isArray(requests)) requests = initial;
+} catch {
+ requests = initial;
+}
+
+const $ = id => document.getElementById(id);
+
+function safe(value) {
+ return String(value).replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function save() {
+ localStorage.setItem("civicDemoRequests",
+  JSON.stringify(requests));
+}
+
+function render() {
+ $("total").textContent = requests.length;
+
+ $("pending").textContent =
+  requests.filter(r => r.status !== "Resolved").length;
+
+ $("resolved").textContent =
+  requests.filter(r => r.status === "Resolved").length;
+
+ $("records").innerHTML = requests.map(r => `
+  <tr>
+   <td><b>${safe(r.id)}</b></td>
+   <td>${safe(r.category)}</td>
+   <td>${safe(r.subject)}</td>
+   <td>${safe(r.priority)}</td>
+   <td>
+    <span class="status ${r.status.replace(" ","-")}">
+     ${safe(r.status)}
+    </span>
+   </td>
+  </tr>
+ `).join("");
+
+ $("reviewRef").innerHTML = requests.map(r => `
+  <option value="${safe(r.id)}">
+   ${safe(r.id)} - ${safe(r.subject)}
+  </option>
+ `).join("");
+}
+
+$("requestForm").addEventListener("submit", e => {
+ e.preventDefault();
+
+ const id = "CC-2026-" +
+  (1001 + Math.floor(Math.random() * 8998));
+
+ requests.unshift({
+  id,
+  category:$("category").value,
+  subject:$("subject").value.trim(),
+  description:$("description").value.trim(),
+  priority:$("priority").value,
+  status:"Submitted"
+ });
+
+ save();
+ render();
+
+ $("formMsg").textContent =
+  "Success! Your demo reference is " + id;
+
+ $("requestForm").reset();
+});
+
+$("trackForm").addEventListener("submit", e => {
+ e.preventDefault();
+
+ const ref = $("refInput").value.trim().toLowerCase();
+
+ const r = requests.find(
+  x => x.id.toLowerCase() === ref
+ );
+
+ if (!r) {
+  $("trackResult").textContent =
+   "No matching reference found. Please check and try again.";
+  return;
+ }
+
+ $("trackResult").innerHTML = `
+  <b>Reference: ${safe(r.id)}</b>
+  <p>Subject: ${safe(r.subject)}</p>
+  <p>Category: ${safe(r.category)}</p>
+  <p>Priority: ${safe(r.priority)}</p>
+  <p>Current status:
+   <span class="status ${r.status.replace(" ","-")}">
+    ${safe(r.status)}
+   </span>
+  </p>
+ `;
+});
+
+$("updateBtn").addEventListener("click", () => {
+
+ const r = requests.find(
+  x => x.id === $("reviewRef").value
+ );
+
+ if (!r) return;
+
+ r.status = $("newStatus").value;
+
+ save();
+ render();
+
+ $("reviewMsg").textContent =
+  "Status successfully updated for " + r.id;
+});
+
+render();
+</script>
+
+</body>
+</html>
